@@ -149,7 +149,7 @@ OPENAI_INTERVIEW_MODEL=gpt-5.6-luna
 OPENAI_PROFILE_MODEL=gpt-6-luna
 OPENAI_PRIVACY_MODEL=gpt-5.6-terra
 
-SUPABASE_URL=
+SUPABASE_URL=https://ftvrortfrobyfekmiwve.supabase.co
 SUPABASE_SECRET_KEY=
 
 DATA_RETENTION_DAYS=365
@@ -185,14 +185,14 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 ## Supabase 마이그레이션
 
-Supabase CLI로 프로젝트를 연결하고 마이그레이션을 적용합니다.
+공유 운영 프로젝트 `dawithstory`의 연결과 TContext 테이블을 Supabase CLI v3에서 확인합니다.
 
 ```bash
-supabase link --project-ref fqbcyornlnxqmchyhlhs
-supabase db push
+supabase link ftvrortfrobyfekmiwve
+supabase db query --remote --read-only "select to_regclass('public.teacher_context_submissions') as submissions"
 ```
 
-적용 파일:
+아래 파일은 이미 반영된 초기 구조를 설명합니다. 공유 DB에 다시 적용하지 마세요.
 
 - `supabase/migrations/202607300001_create_teacher_context_submissions.sql`
 - `supabase/migrations/202607300002_create_analytics_views.sql`

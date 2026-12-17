@@ -4,9 +4,9 @@
 
 - GitHub: `hjpapa/tcontext`, 기본 브랜치 `main`
 - Vercel 프로젝트: `tcontext`
-- Supabase 조직: `tcontext`
-- Supabase 프로젝트 ref: `fqbcyornlnxqmchyhlhs`
-- Supabase 리전: Seoul (`ap-northeast-2`)
+- Supabase 조직과 프로젝트는 모두 `dawithstory`다.
+- 프로젝트 식별자는 `ftvrortfrobyfekmiwve`다.
+- Supabase 리전은 도쿄(`ap-northeast-1`)다.
 
 비밀값은 문서, 커밋, 빌드 로그에 넣지 않는다.
 
@@ -31,14 +31,14 @@ pnpm dev
 
 ## Supabase 마이그레이션
 
-프로젝트를 연결한 뒤 순서대로 적용한다.
+Supabase CLI v3에서 공유 운영 프로젝트에 연결하고 TContext 테이블을 확인한다.
 
 ```bash
-supabase link --project-ref fqbcyornlnxqmchyhlhs
-supabase db push
+supabase link ftvrortfrobyfekmiwve
+supabase db query --remote --read-only "select to_regclass('public.teacher_context_submissions') as submissions"
 ```
 
-적용 파일:
+아래 초기 마이그레이션은 이미 운영 DB에 반영돼 있다. 추가 변경 전에는 운영 구조와 비교하고 TContext에 필요한 변경만 적용한다.
 
 1. `202607300001_create_teacher_context_submissions.sql`
 2. `202607300002_create_analytics_views.sql`

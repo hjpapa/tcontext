@@ -20,6 +20,7 @@
 # deployment and tooling
 .vercel
 .supabase
+/supabase/.temp/
 
 # editors and operating systems
 .DS_Store
